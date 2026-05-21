@@ -442,3 +442,160 @@ Processing by PagesController#about as HTML
 Completed 200 OK in 4ms (Views: 2.4ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
 
 
+  [1m[36mActiveRecord::InternalMetadata Load (0.1ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = 'environment' ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1 /*application='RubyPractiseApp'*/[0m
+  [1m[36mActiveRecord::InternalMetadata Create (10.5ms)[0m  [1m[32mINSERT INTO "ar_internal_metadata" ("key", "value", "created_at", "updated_at") VALUES ('environment', 'development', '2026-02-11 10:33:39.459847', '2026-02-11 10:33:39.459849') RETURNING "key" /*application='RubyPractiseApp'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.1ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='RubyPractiseApp'*/[0m
+Migrating to CreateStudents (20260211103159)
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='RubyPractiseApp'*/[0m
+  [1m[35m (0.9ms)[0m  [1m[35mCREATE TABLE "students" ("id" integer PRIMARY KEY AUTOINCREMENT NOT NULL, "name" varchar, "email" varchar, "password" varchar, "created_at" datetime(6) NOT NULL, "updated_at" datetime(6) NOT NULL) /*application='RubyPractiseApp'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Create (0.1ms)[0m  [1m[32mINSERT INTO "schema_migrations" ("version") VALUES ('20260211103159') RETURNING "version" /*application='RubyPractiseApp'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='RubyPractiseApp'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.0ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='RubyPractiseApp'*/[0m
+Started GET "/" for 127.0.0.1 at 2026-02-11 15:38:02 +0500
+  [1m[36mActiveRecord::SchemaMigration Load (0.3ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='RubyPractiseApp'*/[0m
+Processing by PagesController#home as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering pages/home.html.erb within layouts/application
+  Rendered pages/home.html.erb within layouts/application (Duration: 0.3ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 14.7ms | GC: 0.0ms)
+Completed 200 OK in 26ms (Views: 17.4ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/students" for 127.0.0.1 at 2026-02-11 15:38:36 +0500
+Processing by StudentsController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering students/index.html.erb within layouts/application
+  [1m[36mStudent Load (0.7ms)[0m  [1m[34mSELECT "students".* FROM "students" /*action='index',application='RubyPractiseApp',controller='students'*/[0m
+  ↳ app/views/students/index.html.erb:9
+  Rendered students/index.html.erb within layouts/application (Duration: 2.5ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 3.9ms | GC: 0.4ms)
+Completed 200 OK in 42ms (Views: 3.5ms | ActiveRecord: 1.0ms (1 query, 0 cached) | GC: 21.0ms)
+
+
+Started GET "/students/new" for 127.0.0.1 at 2026-02-11 15:38:38 +0500
+Processing by StudentsController#new as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering students/new.html.erb within layouts/application
+  Rendered students/_form.html.erb (Duration: 6.5ms | GC: 0.6ms)
+  Rendered students/new.html.erb within layouts/application (Duration: 7.6ms | GC: 0.6ms)
+  Rendered layout layouts/application.html.erb (Duration: 8.2ms | GC: 0.6ms)
+Completed 200 OK in 32ms (Views: 8.9ms | ActiveRecord: 2.2ms (0 queries, 0 cached) | GC: 1.8ms)
+
+
+Started GET "/students/new" for 127.0.0.1 at 2026-02-11 15:42:42 +0500
+Processing by StudentsController#new as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering students/new.html.erb within layouts/application
+  Rendered students/_form.html.erb (Duration: 1.4ms | GC: 0.0ms)
+  Rendered students/new.html.erb within layouts/application (Duration: 1.6ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 2.2ms | GC: 0.0ms)
+Completed 200 OK in 3ms (Views: 2.7ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Started POST "/students" for 127.0.0.1 at 2026-02-11 15:43:12 +0500
+Processing by StudentsController#create as TURBO_STREAM
+  Parameters: {"authenticity_token"=>"[FILTERED]", "student"=>{"name"=>"Student1", "email"=>"[FILTERED]", "password"=>"[FILTERED]"}, "commit"=>"Create Student"}
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*action='create',application='RubyPractiseApp',controller='students'*/[0m
+  ↳ app/controllers/students_controller.rb:27:in `block in create'
+  [1m[36mStudent Create (0.9ms)[0m  [1m[32mINSERT INTO "students" ("name", "email", "password", "created_at", "updated_at") VALUES ('Student1', 'student1@gmail.com', '123', '2026-02-11 10:43:12.322989', '2026-02-11 10:43:12.322989') RETURNING "id" /*action='create',application='RubyPractiseApp',controller='students'*/[0m
+  ↳ app/controllers/students_controller.rb:27:in `block in create'
+  [1m[36mTRANSACTION (11.0ms)[0m  [1m[35mCOMMIT TRANSACTION /*action='create',application='RubyPractiseApp',controller='students'*/[0m
+  ↳ app/controllers/students_controller.rb:27:in `block in create'
+Redirected to http://127.0.0.1:3000/students/1
+↳ app/controllers/students_controller.rb:28:in `block (2 levels) in create'
+Completed 302 Found in 17ms (ActiveRecord: 12.0ms (1 query, 0 cached) | GC: 0.3ms)
+
+
+Started GET "/students/1" for 127.0.0.1 at 2026-02-11 15:43:12 +0500
+Processing by StudentsController#show as TURBO_STREAM
+  Parameters: {"id"=>"1"}
+  [1m[36mStudent Load (0.1ms)[0m  [1m[34mSELECT "students".* FROM "students" WHERE "students"."id" = 1 LIMIT 1 /*action='show',application='RubyPractiseApp',controller='students'*/[0m
+  ↳ app/controllers/students_controller.rb:63:in `set_student'
+  Rendering layout layouts/application.html.erb
+  Rendering students/show.html.erb within layouts/application
+  Rendered students/_student.html.erb (Duration: 0.8ms | GC: 0.5ms)
+  Rendered students/show.html.erb within layouts/application (Duration: 4.2ms | GC: 1.9ms)
+  Rendered layout layouts/application.html.erb (Duration: 5.5ms | GC: 2.7ms)
+Completed 200 OK in 13ms (Views: 5.9ms | ActiveRecord: 0.1ms (1 query, 0 cached) | GC: 6.7ms)
+
+
+Started GET "/students/1/edit" for 127.0.0.1 at 2026-02-11 15:43:16 +0500
+Processing by StudentsController#edit as HTML
+  Parameters: {"id"=>"1"}
+  [1m[36mStudent Load (0.4ms)[0m  [1m[34mSELECT "students".* FROM "students" WHERE "students"."id" = 1 LIMIT 1 /*action='edit',application='RubyPractiseApp',controller='students'*/[0m
+  ↳ app/controllers/students_controller.rb:63:in `set_student'
+  Rendering layout layouts/application.html.erb
+  Rendering students/edit.html.erb within layouts/application
+  Rendered students/_form.html.erb (Duration: 7.0ms | GC: 4.0ms)
+  Rendered students/edit.html.erb within layouts/application (Duration: 9.6ms | GC: 4.9ms)
+  Rendered layout layouts/application.html.erb (Duration: 13.1ms | GC: 7.0ms)
+Completed 200 OK in 29ms (Views: 14.3ms | ActiveRecord: 0.3ms (1 query, 0 cached) | GC: 15.5ms)
+
+
+Started GET "/students/new" for 127.0.0.1 at 2026-02-11 15:43:43 +0500
+Processing by StudentsController#new as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering students/new.html.erb within layouts/application
+  Rendered students/_form.html.erb (Duration: 3.0ms | GC: 1.7ms)
+  Rendered students/new.html.erb within layouts/application (Duration: 3.4ms | GC: 1.7ms)
+  Rendered layout layouts/application.html.erb (Duration: 5.3ms | GC: 2.6ms)
+Completed 200 OK in 9ms (Views: 7.2ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 4.5ms)
+
+
+Started GET "/students" for 127.0.0.1 at 2026-02-11 15:43:44 +0500
+Processing by StudentsController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering students/index.html.erb within layouts/application
+  [1m[36mStudent Load (0.2ms)[0m  [1m[34mSELECT "students".* FROM "students" /*action='index',application='RubyPractiseApp',controller='students'*/[0m
+  ↳ app/views/students/index.html.erb:9
+  Rendered students/_student.html.erb (Duration: 0.1ms | GC: 0.0ms)
+  Rendered students/index.html.erb within layouts/application (Duration: 6.3ms | GC: 3.4ms)
+  Rendered layout layouts/application.html.erb (Duration: 12.0ms | GC: 7.1ms)
+Completed 200 OK in 16ms (Views: 12.6ms | ActiveRecord: 0.2ms (1 query, 0 cached) | GC: 9.3ms)
+
+
+Started GET "/students" for 127.0.0.1 at 2026-02-11 15:43:45 +0500
+Processing by StudentsController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering students/index.html.erb within layouts/application
+  [1m[36mStudent Load (0.1ms)[0m  [1m[34mSELECT "students".* FROM "students" /*action='index',application='RubyPractiseApp',controller='students'*/[0m
+  ↳ app/views/students/index.html.erb:9
+  Rendered students/_student.html.erb (Duration: 0.1ms | GC: 0.0ms)
+  Rendered students/index.html.erb within layouts/application (Duration: 2.9ms | GC: 1.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 4.9ms | GC: 2.3ms)
+Completed 200 OK in 7ms (Views: 5.2ms | ActiveRecord: 0.1ms (1 query, 0 cached) | GC: 3.0ms)
+
+
+Started GET "/students" for 127.0.0.1 at 2026-02-11 18:47:16 +0500
+Processing by StudentsController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering students/index.html.erb within layouts/application
+  [1m[36mStudent Load (1.2ms)[0m  [1m[34mSELECT "students".* FROM "students" /*action='index',application='RubyPractiseApp',controller='students'*/[0m
+  ↳ app/views/students/index.html.erb:9
+  Rendered students/_student.html.erb (Duration: 0.1ms | GC: 0.0ms)
+  Rendered students/index.html.erb within layouts/application (Duration: 4.0ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 5.1ms | GC: 0.0ms)
+Completed 200 OK in 7ms (Views: 4.6ms | ActiveRecord: 1.2ms (1 query, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/students" for 127.0.0.1 at 2026-02-11 18:47:18 +0500
+Processing by StudentsController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering students/index.html.erb within layouts/application
+  [1m[36mStudent Load (0.5ms)[0m  [1m[34mSELECT "students".* FROM "students" /*action='index',application='RubyPractiseApp',controller='students'*/[0m
+  ↳ app/views/students/index.html.erb:9
+  Rendered students/_student.html.erb (Duration: 0.1ms | GC: 0.0ms)
+  Rendered students/index.html.erb within layouts/application (Duration: 4.8ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 6.4ms | GC: 0.0ms)
+Completed 200 OK in 9ms (Views: 7.1ms | ActiveRecord: 0.4ms (1 query, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/about" for 127.0.0.1 at 2026-02-11 18:47:19 +0500
+Processing by PagesController#about as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering pages/about.html.erb within layouts/application
+  Rendered pages/about.html.erb within layouts/application (Duration: 0.6ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 3.4ms | GC: 0.0ms)
+Completed 200 OK in 6ms (Views: 4.2ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
